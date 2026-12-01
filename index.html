@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIND + ♡ BODY — Movement, Physiology &amp; Mind Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- CLEAN STICKY HEADER -->
+  <header class="site-header">
+    <div class="alma-container header-row">
+      <a href="#" id="brandHome" class="brand-logo" aria-label="Mind and Body Home">
+        <span>MIND</span>
+        <span>+</span>
+        <svg class="brand-heart" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+          <path d="M12 20.2C12 20.2 2.5 14.2 2.5 7.4C2.5 4.2 5 1.8 8.1 1.8C10 1.8 11.4 2.8 12 4.1C12.6 2.8 14 1.8 15.9 1.8C19 1.8 21.5 4.2 21.5 7.4C21.5 14.2 12 20.2 12 20.2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>BODY</span>
+      </a>
+
+      <nav class="site-nav" role="tablist" aria-label="Primary sections">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-tab="pillars" type="button">
+          Core 15 Guide
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="directory" type="button">
+          100 Activities
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="balance" type="button">
+          Weekly Balance <span id="mixCountBadge" class="tab-count">6</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CALM EDITORIAL HERO -->
+  <section class="alma-hero">
+    <div class="alma-container hero-inner">
+      <div class="hero-left">
+        <p class="hero-welcome">Connect to your physiology. Quiet your <em>mind.</em></p>
+        <h1 class="hero-house">
+          <span>House of —</span>
+          <em id="changingWord" class="changing-word">Movement.</em>
+        </h1>
+        <p class="hero-subcopy">
+          A clear, science-backed guide to how different practices remodel your body and brain—from VO2 max, Zone 2 mitochondria, and muscle hypertrophy to Default Mode Network (DMN) calm, GABA, BDNF, and vagal tone.
+        </p>
+        <div class="hero-cta-row">
+          <button class="alma-pill-btn alma-pill-solid" data-goto-tab="pillars" type="button">
+            <span>Explore Core 15</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button class="alma-pill-btn" data-goto-tab="directory" type="button">
+            <span>Browse 100 Activities</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <button class="circular-seal" data-goto-tab="directory" type="button" aria-label="Open 100 Activities Index">
+          <span>100<br /><em>Practices</em><br />Guide</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="alma-main">
+    <!-- ==================== TAB 1: CORE 15 EDITORIAL SPREADS ==================== -->
+    <section id="panel-pillars" class="tab-panel active" role="tabpanel">
+      <div class="alma-container">
+        <div class="section-intro">
+          <div>
+            <span class="eyebrow">01 / Foundational Modalities</span>
+            <h2 class="section-title">15 Core <em>Practices.</em></h2>
+            <p class="section-lead">
+              Twelve pillars from your whiteboard—expanded with badminton, pickleball, and swimming. Each guide unpacks how the practice works, how it changes your physiology and neurobiology, and two example videos to get started.
+            </p>
+          </div>
+        </div>
+
+        <!-- Clean Filter & Adaptation Bar -->
+        <div class="filter-bar">
+          <div class="filter-row">
+            <span class="filter-label">Pillar</span>
+            <div id="pillarFilterRow" class="pill-group">
+              <button class="filter-pill active" data-pillar="all" type="button">All 15</button>
+              <button class="filter-pill" data-pillar="restore" type="button">Restore &amp; Breath</button>
+              <button class="filter-pill" data-pillar="foundation" type="button">Strength &amp; Skill</button>
+              <button class="filter-pill" data-pillar="stamina" type="button">Heart, Water &amp; Power</button>
+              <button class="filter-pill" data-pillar="play" type="button">Court, Combat &amp; Dance</button>
+            </div>
+
+            <div class="controls-right">
+              <select id="quickJumpSelect" class="clean-select" aria-label="Jump to a specific practice">
+                <option value="">Jump to practice...</option>
+              </select>
+              <input
+                id="pillarSearch"
+                class="clean-search"
+                type="search"
+                placeholder="Search VO2 max, DMN, GABA..."
+                aria-label="Search core modalities"
+              />
+            </div>
+          </div>
+
+          <div class="filter-row filter-row-divider">
+            <span class="filter-label">Adaptation</span>
+            <div id="coreAdaptRow" class="pill-group">
+              <button class="filter-pill active" data-adapt="all" type="button">All</button>
+              <button class="filter-pill" data-adapt="cardio" type="button">VO2 Max &amp; Heart</button>
+              <button class="filter-pill" data-adapt="agility" type="button">Agility &amp; Reflexes</button>
+              <button class="filter-pill" data-adapt="strength" type="button">Strength &amp; Bone</button>
+              <button class="filter-pill" data-adapt="mobility" type="button">Joint Mobility</button>
+              <button class="filter-pill" data-adapt="calm" type="button">DMN Calm &amp; HRV</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-line">
+          <span id="coreCountLabel">Showing all 15 practices</span>
+          <div class="status-right">
+            <button id="coreResetBtn" class="text-link hidden" type="button">Clear filters</button>
+            <a href="#adaptation-matrix" class="text-link">↓ Compare All 15 in Table</a>
+          </div>
+        </div>
+
+        <!-- Spacious Editorial Cards with Photos -->
+        <div id="pillarsDossierList" class="editorial-stack"></div>
+
+        <!-- SORTABLE ADAPTATION MATRIX -->
+        <div id="adaptation-matrix" class="matrix-section">
+          <div class="matrix-header">
+            <div>
+              <span class="eyebrow">01B / Side-by-Side Comparison</span>
+              <h2 class="section-title">Body &amp; Mind <em>Matrix.</em></h2>
+              <p class="section-lead">Click any row to jump directly to its full guide above.</p>
+            </div>
+            <div class="sort-wrap">
+              <label for="matrixSort" class="filter-label">Sort by</label>
+              <select id="matrixSort" class="clean-select">
+                <option value="default">Default Order</option>
+                <option value="cardio">Highest Heart / VO2 Max</option>
+                <option value="strength">Highest Strength &amp; Bone</option>
+                <option value="mobility">Highest Joint Mobility</option>
+                <option value="agility">Highest Agility &amp; Reflexes</option>
+                <option value="calm">Highest DMN Calm / HRV</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="matrix-scroll">
+            <table class="alma-matrix-table">
+              <thead>
+                <tr>
+                  <th>Practice</th>
+                  <th>Intensity</th>
+                  <th>Strength</th>
+                  <th>VO2 / Heart</th>
+                  <th>Mobility</th>
+                  <th>Agility</th>
+                  <th>Mind / HRV</th>
+                  <th>Key Adaptation</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 100 ACTIVITIES READABLE CARD GRID ==================== -->
+    <section id="panel-directory" class="tab-panel" role="tabpanel" hidden>
+      <div class="alma-container">
+        <div class="section-intro intro-row">
+          <div>
+            <span class="eyebrow">02 / Curated Movement Encyclopedia</span>
+            <h2 class="section-title">100 Ways to <em>Move.</em></h2>
+            <p class="section-lead">
+              100 distinct disciplines organized into 8 broad categories—hiking, biking, Hatha yoga, bouldering, HYROX, racquet sports, ocean practices, martial arts, dance, and recovery.
+            </p>
+          </div>
+          <button id="random100Btn" class="alma-pill-btn" type="button">
+            <span>Discover Random Practice</span>
+            <span class="btn-arrow">↻</span>
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-row">
+            <span class="filter-label">Category</span>
+            <div id="dirCategoryRow" class="pill-group"></div>
+          </div>
+
+          <div class="filter-row filter-row-divider">
+            <span class="filter-label">Adaptation</span>
+            <div class="pill-group" id="dirAdaptPills">
+              <button class="filter-pill active" data-dir-adapt="all" type="button">All</button>
+              <button class="filter-pill" data-dir-adapt="vo2" type="button">VO2 &amp; Aerobic</button>
+              <button class="filter-pill" data-dir-adapt="agility" type="button">Agility &amp; Reflexes</button>
+              <button class="filter-pill" data-dir-adapt="strength" type="button">Strength &amp; Bone</button>
+              <button class="filter-pill" data-dir-adapt="mobility" type="button">Joint Mobility</button>
+              <button class="filter-pill" data-dir-adapt="calm" type="button">DMN Calm &amp; HRV</button>
+              <button class="filter-pill" data-dir-adapt="skill" type="button">Motor Skill &amp; Plasticity</button>
+            </div>
+          </div>
+
+          <div class="filter-row filter-row-divider">
+            <span class="filter-label">Intensity</span>
+            <div class="pill-group" id="dirIntensityPills">
+              <button class="filter-pill active" data-int="all" type="button">All</button>
+              <button class="filter-pill" data-int="Restorative" type="button">Restorative</button>
+              <button class="filter-pill" data-int="Low" type="button">Low</button>
+              <button class="filter-pill" data-int="Moderate" type="button">Moderate</button>
+              <button class="filter-pill" data-int="High" type="button">High</button>
+            </div>
+
+            <div class="search-box-wrap">
+              <input
+                id="dirSearch"
+                class="clean-search"
+                type="search"
+                placeholder="Search 100 activities (HYROX, Hatha, hiking, VO2, DMN)..."
+                aria-label="Search 100 activities"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="status-line">
+          <span id="dirCountLabel">Showing 100 of 100 practices</span>
+          <button id="dirResetBtn" class="text-link hidden" type="button">Clear filters</button>
+        </div>
+
+        <div id="dirList" class="cards-100-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WEEKLY ALIGNMENT ==================== -->
+    <section id="panel-balance" class="tab-panel" role="tabpanel" hidden>
+      <div class="alma-container">
+        <div class="section-intro">
+          <span class="eyebrow">03 / Holistic Ecosystem</span>
+          <h2 class="section-title">Weekly <em>Balance.</em></h2>
+          <p class="section-lead">
+            No single workout covers hypertrophy, Zone 2 mitochondria, peak VO2 max, joint mobility, and nervous-system calm simultaneously. Select a preset or toggle practices to test your weekly mix.
+          </p>
+        </div>
+
+        <div class="filter-bar" style="margin-bottom: 2rem;">
+          <div class="filter-row">
+            <span class="filter-label">Presets</span>
+            <div id="presetRow" class="pill-group"></div>
+          </div>
+        </div>
+
+        <div class="balance-layout">
+          <div id="balancePicker" class="balance-cards-grid"></div>
+
+          <div class="radar-panel">
+            <h3 class="radar-panel-title">5-Pillar Coverage</h3>
+            <svg id="radarSvg" viewBox="0 0 340 270" class="radar-svg" aria-label="5-axis balance chart"></svg>
+            <div id="coverageBars" class="coverage-list"></div>
+            <p id="coachNote" class="coach-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alma-footer">
+    <div class="alma-container footer-row">
+      <div class="footer-brand">
+        MIND + ♡ BODY — <em>Movement, Physiology &amp; Stillness.</em>
+      </div>
+      <div class="footer-links">
+        <button class="text-link" data-goto-tab="pillars" type="button">Core 15 Guide</button>
+        <button class="text-link" data-goto-tab="directory" type="button">100 Activities</button>
+        <button class="text-link" data-goto-tab="balance" type="button">Weekly Balance</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CLEAN SLIDE-OVER DRAWER FOR 100 ACTIVITIES -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true">
+    <aside id="detailDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <span id="drawerKicker" class="eyebrow"></span>
+          <h2 id="drawerTitle" class="drawer-heading"></h2>
+        </div>
+        <button id="closeDrawerBtn" class="alma-close-btn" type="button" aria-label="Close panel">Close ✕</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div id="videoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <div>
+          <span id="videoModalChannel" class="eyebrow" style="margin-bottom: 0.15rem;"></span>
+          <h3 id="videoModalTitle"></h3>
+        </div>
+        <div class="modal-bar-actions">
+          <a id="videoModalExternal" href="#" target="_blank" rel="noopener noreferrer" class="alma-pill-btn pill-sm">
+            <span>Open on YouTube</span>
+            <span class="btn-arrow">↗</span>
+          </a>
+          <button id="closeVideoBtn" class="alma-close-btn" type="button" aria-label="Close video">✕</button>
+        </div>
+      </div>
+      <div class="video-aspect">
+        <iframe
+          id="videoIframe"
+          title="Example Video"
+          src=""
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="activities100.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
